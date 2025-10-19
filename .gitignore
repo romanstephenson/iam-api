@@ -1,0 +1,38 @@
+# === .gitignore ===
+# Byte-compiled / optimized / DLL files
+__pycache__/
+__pycache__
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+
+# Logs
+logs/
+*.log
+
+# Environment variables
+.env
+#.env.*
+.venv/
+env/
+venv/
+
+# Virtual environments
+venv/
+ENV/
+
+# Model artifacts
+model/**/*.keras
+model/**/*.pkl
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.db
+
+# git
+.git/

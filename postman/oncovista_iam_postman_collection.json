@@ -1,0 +1,142 @@
+{
+    "info": {
+        "name": "Oncovista IAM API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Login",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/x-www-form-urlencoded"
+                    }
+                ],
+                "body": {
+                    "mode": "urlencoded",
+                    "urlencoded": [
+                        {
+                            "key": "username",
+                            "value": "<your_username>",
+                            "type": "text"
+                        },
+                        {
+                            "key": "password",
+                            "value": "<your_password>",
+                            "type": "text"
+                        }
+                    ]
+                },
+                "url": {
+                    "raw": "{{base_url}}/auth/iam/tokenlogin",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "auth",
+                        "iam",
+                        "tokenlogin"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Register User",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"username\": \"newuser\",\n    \"email\": \"newuser@example.com\",\n    \"password\": \"securepass\",\n    \"role\": \"user\",\n    \"company_id\": null\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/user/register",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "user",
+                        "register"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "User Profile",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/user/profile",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "user",
+                        "profile"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Submit Audit Log",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"user_id\": \"{{user_id}}\",\n    \"action\": \"created_case\",\n    \"target_id\": \"{{case_id}}\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/secure/audit",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "secure",
+                        "audit"
+                    ]
+                }
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://127.0.0.1:8000"
+        },
+        {
+            "key": "access_token",
+            "value": "<paste_token_here>"
+        },
+        {
+            "key": "user_id",
+            "value": "<user_object_id>"
+        },
+        {
+            "key": "case_id",
+            "value": "<case_object_id>"
+        }
+    ]
+}

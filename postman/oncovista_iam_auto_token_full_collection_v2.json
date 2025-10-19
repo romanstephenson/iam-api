@@ -1,0 +1,334 @@
+{
+    "info": {
+        "name": "Oncovista IAM API - Full Auto Token",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Login",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/x-www-form-urlencoded"
+                    }
+                ],
+                "body": {
+                    "mode": "urlencoded",
+                    "urlencoded": [
+                        {
+                            "key": "username",
+                            "value": "admin",
+                            "type": "text"
+                        },
+                        {
+                            "key": "password",
+                            "value": "admin123",
+                            "type": "text"
+                        }
+                    ]
+                },
+                "url": {
+                    "raw": "{{protocol}}://{{host}}:{{port}}/auth/iam/tokenlogin",
+                    "host": [
+                        "{{host}}"
+                    ],
+                    "port": "{{port}}",
+                    "protocol": "{{protocol}}",
+                    "path": [
+                        "auth",
+                        "iam",
+                        "tokenlogin"
+                    ]
+                }
+            },
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "exec": [
+                            "if (pm.response.code === 200) {",
+                            "    const json = pm.response.json();",
+                            "    pm.environment.set(\"access_token\", json.access_token);",
+                            "}"
+                        ],
+                        "type": "text/javascript"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "User Profile",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{protocol}}://{{host}}:{{port}}/user/profile",
+                    "host": [
+                        "{{host}}"
+                    ],
+                    "port": "{{port}}",
+                    "protocol": "{{protocol}}",
+                    "path": [
+                        "user",
+                        "profile"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Register User",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"username\": \"newuser\",\n    \"email\": \"newuser@example.com\",\n    \"password\": \"securepass\",\n    \"role\": \"user\",\n    \"company_id\": null\n}"
+                },
+                "url": {
+                    "raw": "{{protocol}}://{{host}}:{{port}}/user/register",
+                    "host": [
+                        "{{host}}"
+                    ],
+                    "port": "{{port}}",
+                    "protocol": "{{protocol}}",
+                    "path": [
+                        "user",
+                        "register"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Submit Audit Log",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"user_id\": \"{{user_id}}\",\n    \"action\": \"created_case\",\n    \"target_id\": \"{{case_id}}\"\n}"
+                },
+                "url": {
+                    "raw": "{{protocol}}://{{host}}:{{port}}/audit",
+                    "host": [
+                        "{{host}}"
+                    ],
+                    "port": "{{port}}",
+                    "protocol": "{{protocol}}",
+                    "path": [
+                        "audit"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Create Company",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"Test Company\",\n    \"industry\": \"Health\",\n    \"country\": \"Jamaica\",\n    \"website\": \"https://testcompany.com\"\n}"
+                },
+                "url": {
+                    "raw": "{{protocol}}://{{host}}:{{port}}/companies",
+                    "host": [
+                        "{{host}}"
+                    ],
+                    "port": "{{port}}",
+                    "protocol": "{{protocol}}",
+                    "path": [
+                        "companies"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get Company by ID",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{protocol}}://{{host}}:{{port}}/companies/{{company_id}}",
+                    "host": [
+                        "{{host}}"
+                    ],
+                    "port": "{{port}}",
+                    "protocol": "{{protocol}}",
+                    "path": [
+                        "companies",
+                        "{{company_id}}"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "List Companies",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{protocol}}://{{host}}:{{port}}/companies",
+                    "host": [
+                        "{{host}}"
+                    ],
+                    "port": "{{port}}",
+                    "protocol": "{{protocol}}",
+                    "path": [
+                        "companies"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Update Company",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"Updated Company\",\n    \"industry\": \"Tech\",\n    \"country\": \"USA\",\n    \"website\": \"https://updated.com\"\n}"
+                },
+                "url": {
+                    "raw": "{{protocol}}://{{host}}:{{port}}/companies/{{company_id}}",
+                    "host": [
+                        "{{host}}"
+                    ],
+                    "port": "{{port}}",
+                    "protocol": "{{protocol}}",
+                    "path": [
+                        "companies",
+                        "{{company_id}}"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Delete Company",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{protocol}}://{{host}}:{{port}}/companies/{{company_id}}",
+                    "host": [
+                        "{{host}}"
+                    ],
+                    "port": "{{port}}",
+                    "protocol": "{{protocol}}",
+                    "path": [
+                        "companies",
+                        "{{company_id}}"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Logout",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{access_token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{protocol}}://{{host}}:{{port}}/auth/iam/logout",
+                    "protocol": "{{protocol}}",
+                    "host": [
+                        "{{host}}"
+                    ],
+                    "port": "{{port}}",
+                    "path": [
+                        "auth",
+                        "iam",
+                        "logout"
+                    ]
+                }
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "protocol",
+            "value": "http"
+        },
+        {
+            "key": "host",
+            "value": "127.0.0.1"
+        },
+        {
+            "key": "port",
+            "value": "8000"
+        },
+        {
+            "key": "access_token",
+            "value": ""
+        },
+        {
+            "key": "user_id",
+            "value": "<user_object_id>"
+        },
+        {
+            "key": "case_id",
+            "value": "<case_object_id>"
+        },
+        {
+            "key": "company_id",
+            "value": "<company_object_id>"
+        }
+    ]
+}

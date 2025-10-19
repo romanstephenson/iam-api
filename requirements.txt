@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pymongo
+motor>=3.0
+python-jose
+passlib[bcrypt]
+pydantic-settings
+email-validator
+python-multipart
